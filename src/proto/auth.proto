@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package auth;
+
+service AuthService {
+  rpc ValidarUsuario (ValidarUsuarioRequest) returns (ValidarUsuarioResponse);
+}
+
+message ValidarUsuarioRequest {
+  string usuario_id = 1;
+}
+
+message ValidarUsuarioResponse {
+  bool   existe  = 1;
+  bool   activo  = 2;
+  string mensaje = 3;
+}
